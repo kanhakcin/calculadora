@@ -1,0 +1,83 @@
+#include <iostream>
+using namespace std;            // kanhakcin  //Calculadora simples para calcular dois valores...
+
+// Classe base (Abstração)
+class Calculadora {
+public:
+    // Método virtual (polimorfismo)
+    virtual double calcular(double a, double b) = 0;
+};
+
+// Classe Soma (Herança)
+class Soma : public Calculadora {
+public:
+    double calcular(double a, double b) {
+        return a + b;
+    }
+};
+
+// Classe Subtração
+class Subtracao : public Calculadora {
+public:
+    double calcular(double a, double b) {
+        return a - b;
+    }
+};
+
+// Classe Multiplicação
+class Multiplicacao : public Calculadora {
+public:
+    double calcular(double a, double b) {
+        return a * b;
+    }
+};
+
+// Classe Divisão
+class Divisao : public Calculadora {
+public:
+    double calcular(double a, double b) {
+        if (b == 0) {
+            cout << "Erro: divisão por zero!\n";
+            return 0;
+        }
+        return a / b;
+    }
+};
+
+int main() {
+    double a, b;
+    int opcao;
+
+    cout << "Digite dois numeros: ";
+    cin >> a >> b;
+
+    cout << "\nEscolha a operacao:\n";
+    cout << "1 - Soma\n";
+    cout << "2 - Subtracao\n";
+    cout << "3 - Multiplicacao\n";
+    cout << "4 - Divisao\n";
+    cout << "Opcao: ";
+    cin >> opcao;
+
+    // Ponteiro (polimorfismo)
+    Calculadora* calc;
+
+    if (opcao == 1)
+        calc = new Soma();
+    else if (opcao == 2)
+        calc = new Subtracao();
+    else if (opcao == 3)
+        calc = new Multiplicacao();
+    else if (opcao == 4)
+        calc = new Divisao();
+    else {
+        cout << "Opcao invalida!\n";
+        return 0;
+    }
+
+    cout << "Resultado: " << calc->calcular(a, b) << endl;
+
+    delete calc; // liberar memória
+
+    return 0;
+}
